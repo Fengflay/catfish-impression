@@ -1,0 +1,64 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "catfish-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-03-29",
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  },
+  "assets": {
+    "directory": "../frontend/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    "APP_BASE_URL": "https://catfish-api.wtty225.workers.dev"
+  },
+  // ECPay secrets（透過 wrangler secret put 設定，不要寫在這裡）：
+  // ECPAY_MERCHANT_ID, ECPAY_HASH_KEY, ECPAY_HASH_IV
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "catfish-db",
+      "database_id": "26afb597-2468-4d31-af2d-67b86296ab56",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSION",
+      "id": "328e2c9225574304a9f2b10de977db89"
+    }
+  ],
+  "env": {
+    "staging": {
+      "name": "catfish-api-stage",
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "APP_BASE_URL": "https://catfish-api-stage.wtty225.workers.dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "catfish-db-stage",
+          "database_id": "53e8866c-41fb-4653-a213-1cb6faad1ed1",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "SESSION",
+          "id": "3798e40df3dd41bf8472735388815368"
+        }
+      ]
+    }
+  }
+}

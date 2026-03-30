@@ -1,0 +1,17 @@
+{
+  "name": "catfish-impression",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "sh -c 'trap \"kill 0\" EXIT INT TERM; npm run dev -w @catfish/backend & npm run dev -w @catfish/frontend & wait'",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "node --test packages/backend/test/*.test.js packages/frontend/test/*.test.js",
+    "test:payment-proof": "node --test packages/backend/test/ecpay.test.js packages/backend/test/payment.test.js packages/backend/test/payment-proof.test.js packages/backend/test/payment-create-order.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
